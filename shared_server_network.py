@@ -20,3 +20,10 @@ class SharedServerNetwork:
         self.graph.add_nodes_from(self.df['user_id'], bipartite=0)
         self.graph.add_nodes_from(self.df['server_id'], bipartite=1)
         self.graph.add_edges_from(self.df[['user_id', 'server_id']].values)
+
+def main():
+    # Example usage of the SharedServerNetwork class
+    csv_file = 'user_server_info.csv'
+    network = SharedServerNetwork(csv_file)
+    print("Bipartite graph created with nodes:", network.graph.nodes())
+    print("Edges in the graph:", network.graph.edges())

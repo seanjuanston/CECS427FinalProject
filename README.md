@@ -5,7 +5,7 @@ A user's class-server relationship is modeled on a bipartite graph, where users 
 
 ## Program Requirements
 - Python 3.10 or newer
-- Additional libraries: networkx,
+- Additional libraries: networkx, pandas
 
 ## Installation Instructions
 

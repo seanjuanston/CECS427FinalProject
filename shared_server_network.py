@@ -4,6 +4,7 @@
 in the user_server_info.csv file, create a bipartite graph of the user-server relationship,
 and calculate neighborhood overlap and Jaccard similarity between users. """
 
+from pathlib import Path
 import pandas as pd
 import networkx as nx
 
@@ -23,7 +24,8 @@ class SharedServerNetwork:
 
 def main():
     # Example usage of the SharedServerNetwork class
-    csv_file = 'user_server_info.csv'
+    csv_file = Path(__file__).parent / 'user_server_info.csv'
     network = SharedServerNetwork(csv_file)
+    print(network.df.to_string(index=False))
     print("Bipartite graph created with nodes:", network.graph.nodes())
     print("Edges in the graph:", network.graph.edges())

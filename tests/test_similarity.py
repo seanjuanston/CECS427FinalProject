@@ -46,3 +46,57 @@ def build_test_graph(servers):
 def G():
     """A fresh SMALL graph for each test."""
     return build_test_graph(SMALL)
+
+# ---------- jaccard_scores ----------
+
+def test_alice_jaccard_values(G):
+    """Every Jaccard score for alice matches the hand-checked table."""
+    scores = jaccard_scores(G, "alice")
+    assert scores["bob"] == pytest.approx(1.0)     # 3 / 3
+    assert scores["carol"] == pytest.approx(0.5)   # 2 / 4
+    assert scores["grace"] == pytest.approx(1 / 3)  # 2 / 6
+    assert scores["henry"] == pytest.approx(1 / 3)  # 1 / 3
+    assert scores["dave"] == pytest.approx(0.25)   # 1 / 4
+    assert scores["eve"] == pytest.approx(0.25)    # 1 / 4
+
+
+def test_only_overlapping_users_listed(G):
+    """alice herself, frank, and ivan share no servers with alice -> not listed."""
+    scores = jaccard_scores(G, "alice")
+    assert set(scores) == set(ALICE_COUNTS)
+    assert "alice" not in scores
+    assert "frank" not in scores
+    assert "ivan" not in scores
+
+
+def test_user_with_no_overlap_gets_empty_dict(G):
+    """ivan is alone in CLUB_ROBOTICS, so nobody overlaps with him."""
+    assert jaccard_scores(G, "ivan") == {}
+
+
+def test_unknown_user_raises_keyerror(G):
+    with pytest.raises(KeyError):
+        jaccard_scores(G, "zoe")
+
+
+def test_scores_between_zero_and_one(G):
+    """Jaccard is always in (0, 1] for users who share at least one server."""
+    for user in ["alice", "bob", "carol", "grace", "eve"]:
+        for score in jaccard_scores(G, user).values():
+            assert 0 < score <= 1
+
+
+def test_jaccard_is_symmetric(G):
+    """Jaccard(A, B) == Jaccard(B, A)."""
+    assert jaccard_scores(G, "alice")["grace"] == pytest.approx(
+        jaccard_scores(G, "grace")["alice"]
+    )
+
+
+def test_normalization_grace_vs_henry(G):
+    """Why normalization matters: grace shares MORE servers with alice than
+    henry does (2 vs 1), but grace is also in 3 unrelated clubs. Jaccard
+    divides by the union, so the two end up with the same score."""
+    scores = jaccard_scores(G, "alice")
+    assert ALICE_COUNTS["grace"] > ALICE_COUNTS["henry"]       # raw count: grace wins
+    assert scores["grace"] == pytest.approx(scores["henry"])  # Jaccard: tied at 1/3

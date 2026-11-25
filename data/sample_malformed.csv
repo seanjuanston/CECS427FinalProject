@@ -1,0 +1,30 @@
+user,server
+alice,CECS427
+bob,CECS427
+carol,CECS427
+dave,CECS427
+grace,CECS427
+alice,CECS491
+bob,CECS491
+carol,CECS491
+grace,CECS491
+alice,MATH380
+bob,MATH380
+eve,MATH380
+henry,MATH380
+carol,GAMING
+dave,GAMING
+eve,GAMING
+frank,GAMING
+grace,CLUB_ACM
+grace,CLUB_CHESS
+grace,CLUB_ESPORTS
+ivan,CLUB_ROBOTICS
+
+alice,CECS427
+bob,CECS491
+grace,CLUB_ACM
+
+ alice , CECS427
+ carol , GAMING
+eve,

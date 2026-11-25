@@ -100,3 +100,45 @@ def test_normalization_grace_vs_henry(G):
     scores = jaccard_scores(G, "alice")
     assert ALICE_COUNTS["grace"] > ALICE_COUNTS["henry"]       # raw count: grace wins
     assert scores["grace"] == pytest.approx(scores["henry"])  # Jaccard: tied at 1/3
+
+# ---------- compare_rankings ----------
+
+def test_compare_rankings_matches_section5_table(G):
+    """Full table for alice from Section 5: order, ranks, and changes."""
+    rows = compare_rankings(ALICE_COUNTS, jaccard_scores(G, "alice"))
+    assert [r["user"] for r in rows] == ["bob", "carol", "grace", "dave", "eve", "henry"]
+    assert [r["rank_shared"] for r in rows] == [1, 2, 3, 4, 5, 6]
+    assert [r["rank_jaccard"] for r in rows] == [1, 2, 3, 5, 6, 4]
+    assert [r["rank_change"] for r in rows] == [0, 0, 0, -1, -1, 2]
+
+
+def test_jaccard_reranks_henry_up_dave_down(G):
+    """Scenario 2: henry moves up 2, dave and eve each move down 1."""
+    rows = {r["user"]: r for r in compare_rankings(ALICE_COUNTS, jaccard_scores(G, "alice"))}
+    assert rows["henry"]["rank_change"] == 2
+    assert rows["dave"]["rank_change"] == -1
+    assert rows["eve"]["rank_change"] == -1
+
+
+def test_compare_rankings_row_keys(G):
+    """Each row has exactly the keys the CLI and visualize.py expect."""
+    rows = compare_rankings(ALICE_COUNTS, jaccard_scores(G, "alice"))
+    expected = {"user", "shared", "jaccard", "rank_shared", "rank_jaccard", "rank_change"}
+    for row in rows:
+        assert set(row) == expected
+
+
+def test_compare_rankings_top_k(G):
+    """top_k cuts the list but keeps the real rank numbers."""
+    rows = compare_rankings(ALICE_COUNTS, jaccard_scores(G, "alice"), top_k=2)
+    assert [r["user"] for r in rows] == ["bob", "carol"]
+
+
+def test_compare_rankings_bad_top_k(G):
+    with pytest.raises(ValueError):
+        compare_rankings(ALICE_COUNTS, jaccard_scores(G, "alice"), top_k=0)
+
+
+def test_compare_rankings_empty():
+    """A user with no overlaps produces an empty table, not an error."""
+    assert compare_rankings({}, {}) == []

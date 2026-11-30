@@ -19,9 +19,11 @@ def data_loader(path: str) -> dict[str, set[str]]:
             #print(row[1])
     return server_lists
 
+'''
 if __name__=="__main__":
     lists = data_loader("../data/user_server_info.csv")
     for row in lists:
         print(row, ":")
         for user in lists[row]:
             print(user)
+'''

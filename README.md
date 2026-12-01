@@ -12,6 +12,8 @@ A user's class-server relationship is modeled on a bipartite graph, where users 
 
 ## Execution Instructions
 
+Command (Placeholder): python main.py --data ../data/user_server_info.csv --user Alice
+
 
 ## Input
 Input data stored in user_server_info.csv, users 1-20 randomly matched up to servers A-G.

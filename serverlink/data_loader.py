@@ -1,7 +1,20 @@
+'''
+Owner: Steven
+Description: Loads the File containing the Server Lists and returns a Dictionary 
+where the Keys are the servers and the Value is the User List
+'''
+
 import csv
 from pathlib import Path
 
 def data_loader(path: str) -> dict[str, set[str]]:
+    '''
+    Input: File Path
+    Output: Dictionary:
+        Key: Server Name
+        Value: Array of Users in the Server
+    '''
+    
     # Init Values
     file_path = Path(__file__).parent / path
     server_lists = {}
@@ -15,8 +28,6 @@ def data_loader(path: str) -> dict[str, set[str]]:
                 server_lists[row[1]] = server_set 
             else:
                 server_lists[row[1]].add(row[0])
-            #print(row)
-            #print(row[1])
     return server_lists
 
 '''

@@ -16,20 +16,37 @@ SMALL = {
 }
 
 @pytest.fixture
-def small():
-    """A fresh copy of SMALL for each test."""
-    return {k: set(v) for k, v in SMALL.items()}
+def graph():
+    """Return a small bipartite graph for testing."""
+    return build_bipartite_graph(SMALL)
 
-def test_ego_network_writes_png(tmp_path, small):
-    G = build_bipartite_graph(small)
-    out_file = plot_ego_network(G, "u:alice", ["u:bob", "u:carol"], tmp_path)
-    assert out_file.endswith(".png")
-    assert tmp_path.joinpath(out_file).is_file()
-    assert tmp_path.joinpath(out_file).stat().st_size > 0
+def test_ego_network_writes_png(tmp_path, graph):
+    output = tmp_path / "ego_network.png"
+    result_path = plot_ego_network(graph, "u:alice", ["u:bob", "u:carol"], str(output))
+    assert result_path.endswith(".png")
+    assert output.is_file()
+    assert output.stat().st_size > 0
 
-def test_ego_network_empty_highlight(tmp_path, small):
-    G = build_bipartite_graph(small)
-    out_file = plot_ego_network(G, "u:alice", [], tmp_path)
-    assert out_file.endswith(".png")
-    assert tmp_path.joinpath(out_file).is_file()
-    assert tmp_path.joinpath(out_file).stat().st_size > 0
+def test_ego_network_empty_highlight(tmp_path, graph):
+    output = tmp_path / "ego_network_empty.png"
+    result_path = plot_ego_network(graph, "u:alice", [], str(output))
+    assert result_path.endswith(".png")
+    assert output.is_file()
+    assert output.stat().st_size > 0
+
+def test_rankings_plot_writes_png(tmp_path):
+    rows = [
+        {"user": "u:alice", "shared": 5, "jaccard": 0.5},
+        {"user": "u:bob", "shared": 3, "jaccard": 0.3},
+        {"user": "u:carol", "shared": 2, "jaccard": 0.2},
+    ]
+    output = tmp_path / "rankings.png"
+    result_path = plot_rankings(rows, str(output))
+    assert result_path.endswith(".png")
+    assert output.is_file()
+    assert output.stat().st_size > 0
+
+def test_ego_network_with_nonexistent_user(tmp_path, graph):
+    output = tmp_path / "ego_network_nonexistent.png"
+    with pytest.raises(ValueError):
+        plot_ego_network(graph, "u:nonexistent", ["u:bob"], str(output))

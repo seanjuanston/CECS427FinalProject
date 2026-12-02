@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import networkx as nx
 from pathlib import Path
+from serverlink.graph_builder import user_node
 
 
 def plot_ego_network(graph: nx.Graph, user: str, highlight: list[str], out_path: str) -> str:
@@ -24,7 +25,43 @@ def plot_ego_network(graph: nx.Graph, user: str, highlight: list[str], out_path:
     Returns:
         str: Path to the saved plot image.
     """
-    # Create ego network
+
+    center = user_node(user)
+    server = graph.nodes[center].get("server", "Unknown Server")
+    highlight_str = ", ".join(highlight) if highlight else "None"
+    nodes = [user_node(user)] + [user_node(h) for h in highlight]
+    ego_net = nx.ego_graph(graph, center)
+
+    pos = nx.spring_layout(ego_net)
+    fig, ax = plt.subplots(figsize=(8, 8))
+
+    nx.draw_networkx_nodes(ego_net, pos, node_color='lightblue', node_size=500)
+
+    users = [n for n in ego_net.nodes() if n != center]
+    servers_in_view = set(graph.nodes[n].get("server", "Unknown Server") for n in users)
+
+    user_colors = ['red' if n == center else 'orange' if n in nodes else 'lightblue' for n in ego_net.nodes()]
+    user_sizes = [800 if n == center else 500 for n in ego_net.nodes()]
+
+    nx.draw_networkx_nodes(ego_net, pos, nodelist=users, nodeshape='o', node_color=user_colors, node_size=user_sizes, ax=ax)
+    nx.draw_networkx_nodes(ego_net, pos, nodelist=servers_in_view, node_color='red', node_size=800, ax=ax)
+
+    labels = {n: graph.nodes[n].get("name", n) for n in ego_net.nodes()}
+    nx.draw_networkx_labels(ego_net, pos, labels=labels, font_size=10, ax=ax)
+
+    ax.set_title(f"Ego Network of {user} in {server}\nHighlighted Users: {highlight_str}")
+    ax.axis('off')
+
+    output_file = Path(out_path) / f"{user}_ego_network.png"
+    plt.savefig(output_file)
+    plt.close()
+
+    return str(output_file)
+
+
+
+
+    """# Create ego network
     ego_net = nx.ego_graph(graph, user)
 
     # Set node colors
@@ -47,7 +84,7 @@ def plot_ego_network(graph: nx.Graph, user: str, highlight: list[str], out_path:
     plt.savefig(output_file)
     plt.close()
 
-    return str(output_file)
+    return str(output_file)"""
 
 def plot_rankings(rows: list[dict], out_path: str) -> str:
     """Plot the rankings of users based on their scores.

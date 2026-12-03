@@ -190,22 +190,29 @@ Saved: output/alice_ego.png, output/alice_rankings.png
 
 ## Testing
 
-*Owner: Alex. **DRAFT**, replace with final text.*
+*Owner: Alex.*
+
+All tests use pytest and the hand-checked SMALL dataset (the same data as `data/sample_small.csv`).
+
+Run every test from the project root with the virtual environment active:
 
 ```bash
-pytest -q                          # all unit and integration tests
-python scripts/run_scenarios.py    # 7 scenarios, writes output/scenario_results.md
+python -m pytest -q
 ```
 
-| # | Scenario | Input | Expected |
-|---|----------|-------|----------|
-| 1 | Typical user | `--data data/sample_small.csv --user alice` | Matches the Example Output table |
-| 2 | Jaccard re-ranks | same, `--metric both` | henry +2; dave and eve −1 |
-| 3 | Realistic data | `--data data/sample_medium.csv --user user001 --plot --communities` | Mostly same major users; PNGs saved; group printed |
-| 4 | No overlap | `--user ivan` | Clear "shares no servers" message; exit 0 |
-| 5 | Unknown user | `--user zoe` | Friendly error suggesting `--list-users`; exit 1 |
-| 6 | Messy input | `--data data/sample_malformed.csv --user alice` | Same result as scenario 1 |
-| 7 | Scale | Generator: 1000 users, 100 servers, seed 1 | Completes in under 5 seconds |
+Run one module's tests, for example:
+
+```bash
+python -m pytest -q tests/test_similarity.py
+```
+
+Run the seven end-to-end scenarios (typical user, Jaccard re-ranking, realistic data, no overlap, unknown user, messy input, scale). Results are written to `output/scenario_results.md`:
+
+```bash
+python scripts/run_scenarios.py
+```
+
+There is one test file per module in `tests/`. Expected values (for example alice's shared counts and Jaccard scores) were worked out by hand first, then checked by the tests.
 
 ---
 
@@ -283,12 +290,12 @@ Every module works from the same `servers` dictionary or from the graph `G` buil
 
 ## Citations & AI Disclosure
 
-*Owner: Alex. **DRAFT**, replace with final text from `docs/sources.md`.*
+*Owner: Alex.*
 
-- Hagberg, A. A., Schult, D. A., & Swart, P. J. (2008). Exploring network structure, dynamics, and function using NetworkX. *Proceedings of the 7th Python in Science Conference*, 11–15.
-- Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95.
-- pytest documentation. https://docs.pytest.org/
-- Clauset, A., Newman, M. E. J., & Moore, C. (2004). Finding community structure in very large networks. *Physical Review E, 70*(6), 066111.
-- Course textbook and CECS 427 lecture notes on affiliation networks and neighborhood overlap.
+**Libraries:** NetworkX (Hagberg, Schult & Swart, 2008) for the bipartite graph, projection, and community detection; Matplotlib (Hunter, 2007) for plots; pytest for testing.
 
-All datasets are synthetic and were created by the team. AI tools used by any member are listed with their purpose in `docs/sources.md`.
+**Algorithms and concepts:** neighborhood overlap and affiliation networks from Easley & Kleinberg (2010) and CECS 427 lecture notes; Jaccard similarity (Jaccard, 1901); greedy modularity communities (Clauset, Newman & Moore, 2004).
+
+**Data:** all datasets in `data/` are synthetic and were created by the team with a seeded generator. They contain no real student data.
+
+**AI disclosure:** Claude (Anthropic) was used to help draft and construct the full team member instructions and used for documenting work, such as through the sources.md file. The full list of tools and what each member used them for is in `docs/sources.md`. Everything else is the team's own work. Commit history shows each member's contribution.

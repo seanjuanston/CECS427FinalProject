@@ -26,15 +26,27 @@ def main():
             print(user)
     '''
     
-    # Build Graphs
+    # Build Graph of all the servers
     graph = build_bipartite_graph(memberships)
     summary = graph_summary(graph)
-    
     
     # Graph Testing
     print("Graph Summary")
     for key, value in summary.items():
         print(f"{key}: {value}")
+        
+    # Detect User Communities
+    user_graph = project_users(graph)
+    communities = detect_communities(user_graph)
+    
+    # Find the Community for the User
+    try:
+        group = community_of(communities, args.user)
+        print(f"\nSuggested study group for {args.user}:")
+        for member in sorted(group):
+            print(member)
+    except KeyError:
+        print(f"User '{args.user}' was not found in the data.")
     
 if __name__ == "__main__":
     main()

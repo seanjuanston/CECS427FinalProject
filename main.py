@@ -4,42 +4,64 @@ from serverlink.data_loader import data_loader
 from serverlink.graph_builder import (build_bipartite_graph, graph_summary, project_users)
 from serverlink.communities import(detect_communities, community_of)
 from serverlink.visualize import(plot_ego_network, plot_rankings)
+from pathlib import Path
 
-def main():
+
+def arg_parse():
     parser = argparse.ArgumentParser()
-    
+        
     # Required
     parser.add_argument("--data", required= True)
     parser.add_argument("--user", required= True)
     
-    #Put the Other Args here.
+    parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--metric", choices=["shared", "jaccard", "both"], default="both")
     
-    # Compile Args
+    parser.add_argument("--plot", action="store_true")
+    parser.add_argument("--communities", action="store_true",)
+    parser.add_argument("--list_users", action="store_true",)
+    parser.add_argument("--out-dir", default="output/output.png")
+
     args = parser.parse_args()
+    
+    return args
+
+
+def main():
+    
+    # Parse Arguments
+    args = arg_parse()
+    
+    # ARGS VALIDITY CHECK HERE
     
     # Load Data
     memberships = data_loader(args.data)
     
-    # Data Loader Test
-    '''for row in memberships:
-        print(row, ":")
-        for user in memberships[row]:
-            print(user)
-    '''
+    # Handle List Users
     
-    # Build Graph of all the servers
+    # Build Graph
     graph = build_bipartite_graph(memberships)
-    summary = graph_summary(graph)
     
-    # Graph Testing
+    # Summary of Network
+    summary = graph_summary(graph)
     print("Graph Summary")
     for key, value in summary.items():
         print(f"{key}: {value}")
-        
-    # Detect User Communities
+    
+    
+    # User Servers/ Server Filter
+    
+    # Shared Server
+    
+    # Jaccard
+    
+    # Compare Rankings
+    
+    # Display Selected Metric
+    
+    # Communities ARG
     user_graph = project_users(graph)
     communities = detect_communities(user_graph)
-    
     # Find the Community for the User
     try:
         group = community_of(communities, args.user)
@@ -49,11 +71,19 @@ def main():
     except KeyError:
         print(f"User '{args.user}' was not found in the data.")
     
-    # Visualize
+    # Plot ARG
     # [User12, 15] is a placeholder
-    plot_ego_network(graph, args.user, ["User12", "User15"], "output/alice_ego.png" )
-    # plot_rankings(_, output/alice_rankings.png) Needs the output from similarity and a file path
-    
+    if args.plot:
+        output_path = Path(args.out_dir)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        plot_ego_network(
+            graph,
+            args.user,
+            ["User12", "User15"],  # placeholder users
+            str(output_path)
+    )
+        # plot_rankings(_, output/alice_rankings.png) Needs the output from similarity and a file path
     
     
 if __name__ == "__main__":

@@ -17,10 +17,10 @@ def arg_parse():
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--metric", choices=["shared", "jaccard", "both"], default="both")
     
-    parser.add_argument("--plot", action="store_true")
-    parser.add_argument("--communities", action="store_true",)
-    parser.add_argument("--list_users", action="store_true",)
-    parser.add_argument("--out-dir", default="output/output.png")
+    parser.add_argument("--plot", action="store_true") # Implemented
+    parser.add_argument("--communities", action="store_true") #implemented 
+    parser.add_argument("--list_users", action="store_true")
+    parser.add_argument("--out-dir", default="output/output.png") # Implemented
 
     args = parser.parse_args()
     
@@ -38,6 +38,8 @@ def main():
     memberships = data_loader(args.data)
     
     # Handle List Users
+    if args.list_users:
+        pass
     
     # Build Graph
     graph = build_bipartite_graph(memberships)
@@ -55,34 +57,30 @@ def main():
     
     # Jaccard
     
-    # Compare Rankings
+    # Compare Rankings: Handles Metric Arg Parse
     
     # Display Selected Metric
     
     # Communities ARG
-    user_graph = project_users(graph)
-    communities = detect_communities(user_graph)
-    # Find the Community for the User
-    try:
-        group = community_of(communities, args.user)
-        print(f"\nSuggested study group for {args.user}:")
-        for member in sorted(group):
-            print(member)
-    except KeyError:
-        print(f"User '{args.user}' was not found in the data.")
-    
+    if args.communities:
+        user_graph = project_users(graph)
+        communities = detect_communities(user_graph)
+        # Find the Community for the User
+        try:
+            group = community_of(communities, args.user)
+            print(f"\nSuggested study group for {args.user}:")
+            for member in sorted(group):
+                print(member)
+        except KeyError:
+            print(f"User '{args.user}' was not found in the data.")
+        
     # Plot ARG
     # [User12, 15] is a placeholder
     if args.plot:
         output_path = Path(args.out_dir)
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
-        plot_ego_network(
-            graph,
-            args.user,
-            ["User12", "User15"],  # placeholder users
-            str(output_path)
-    )
+        plot_ego_network(graph,args.user, ["User12", "User15"], str(output_path))
         # plot_rankings(_, output/alice_rankings.png) Needs the output from similarity and a file path
     
     

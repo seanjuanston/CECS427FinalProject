@@ -9,7 +9,7 @@ from pathlib import Path
 
 def data_loader(path: str) -> dict[str, set[str]]:
     '''
-    Input: File Path
+    Input: File Path (List Location)
     Output: Dictionary:
         Key: Server Name
         Value: Array of Users in the Server

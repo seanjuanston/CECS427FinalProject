@@ -3,6 +3,7 @@ import argparse # Import Command Line Reader
 from serverlink.data_loader import data_loader
 from serverlink.graph_builder import (build_bipartite_graph, graph_summary, project_users)
 from serverlink.communities import(detect_communities, community_of)
+from serverlink.visualize import(plot_ego_network, plot_rankings)
 
 def main():
     parser = argparse.ArgumentParser()
@@ -47,6 +48,13 @@ def main():
             print(member)
     except KeyError:
         print(f"User '{args.user}' was not found in the data.")
+    
+    # Visualize
+    # [User12, 15] is a placeholder
+    plot_ego_network(graph, args.user, ["User12", "User15"], "output/alice_ego.png" )
+    # plot_rankings(_, output/alice_rankings.png) Needs the output from similarity and a file path
+    
+    
     
 if __name__ == "__main__":
     main()

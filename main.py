@@ -46,20 +46,26 @@ def main():
     
     # Summary of Network
     summary = graph_summary(graph)
-    print("Graph Summary")
-    for key, value in summary.items():
-        print(f"{key}: {value}")
+    print(f"Network Summary:")
+    print(f"{summary["num_users"]} users", end =', ')
+    print(f"{summary["num_servers"]} servers", end =', ')
+    print(f"{summary["num_edges"]} memberships", end =' | ')
+    print(f"density: {float(summary["density"]):.3f}", end =' | ')
+    print(f"biparate: {summary["is_bipartite"]}")
     
     
-    # User Servers/ Server Filter
+    # User Servers/ Server Filter (STILL NEEDED)
     
     # Shared Server
-    
+    if args.metric == "shared" or args.metric =="both":
+        print("SHARED HERE")
     # Jaccard
+    if args.metric == "jaccard" or args.metric =="both":
+        print("JACCARD HERE")
     
-    # Compare Rankings: Handles Metric Arg Parse
+    # Compare Rankings: Handles Metric Arg Parse (May already be handled by above)
     
-    # Display Selected Metric
+    # Display Selected Metric (May already be handled by above)
     
     # Communities ARG
     if args.communities:

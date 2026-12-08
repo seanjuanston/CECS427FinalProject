@@ -20,8 +20,8 @@ A user's class-server relationship is modeled on a bipartite graph, where users 
     .\.venv\Scripts\Activate.ps1
 
 4. Install the Required Packages
-    a) python -m pip install -r requirements.txt
-    b) .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    If able to Activate venv: python -m pip install -r requirements.txt
+    Otherwise: .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
 ## Execution Instructions
 

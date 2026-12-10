@@ -33,6 +33,9 @@ def main():
     args = arg_parse()
     
     # ARGS VALIDITY CHECK HERE
+    if args.top_k <= 0:
+        return 0
+    top_k = args.top_k # Gonna have to move this around/ change the lower code to make it fit 
     
     # Load Data
     memberships = data_loader(args.data)
@@ -68,26 +71,38 @@ def main():
     # Display Selected Metric (May already be handled by above)
     
     # Communities ARG
+    rec_study_group = []
+    
     if args.communities:
         user_graph = project_users(graph)
+        # Find the Communities
         communities = detect_communities(user_graph)
-        # Find the Community for the User
+        
+        # Error Handling for Communities
         try:
+            # Find Community of the USer
             group = community_of(communities, args.user)
             print(f"\nSuggested study group for {args.user}:")
-            for member in sorted(group):
+            # Build the Top K Results as the Study Group
+            for member in sorted(group)[:top_k]:
+                rec_study_group.append(member)
+                    
+            # Print Study Group
+            for member in rec_study_group:
                 print(member)
         except KeyError:
             print(f"User '{args.user}' was not found in the data.")
         
     # Plot ARG
-    # [User12, 15] is a placeholder
     if args.plot:
         output_path = Path(args.out_dir)
         output_path.parent.mkdir(parents=True, exist_ok=True)
-
-        plot_ego_network(graph,args.user, ["User12", "User15"], str(output_path))
-        # plot_rankings(_, output/alice_rankings.png) Needs the output from similarity and a file path
+        # Error Handling for Plot
+        try:
+            plot_ego_network(graph,args.user, rec_study_group, str(output_path))
+        except KeyError:
+            print(f"User '{args.user}' was not found in the data.")
+            
     
     
 if __name__ == "__main__":

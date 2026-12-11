@@ -1,6 +1,7 @@
 """ServerLink command-line app.
 
 Owner: Steven
+Fixes: Alexander
 
 Pipeline (Section 7): load -> graph -> summary -> filter servers -> counts ->
 Jaccard -> compare -> print table -> optional communities and plots.

@@ -26,19 +26,8 @@ from __future__ import annotations
 
 import networkx as nx
 
-
-def _user_node(name: str) -> str:
-    """Return the graph node id for a user name.
-
-    Must match graph_builder.user_node(), which prefixes users with "u:" so a
-    user and a server with the same name can never collide.
-    """
-    return "u:" + name
-
-
-def _plain_name(node: str) -> str:
-    """Turn a node id like "u:bob" back into the plain name "bob"."""
-    return node.removeprefix("u:")
+from serverlink.connector import rank_users, shared_server_counts
+from serverlink.graph_builder import user_node
 
 
 def jaccard_scores(G: nx.Graph, user: str) -> dict[str, float]:
@@ -58,33 +47,22 @@ def jaccard_scores(G: nx.Graph, user: str) -> dict[str, float]:
     Raises:
         KeyError: if `user` is not in the graph.
     """
-    node = _user_node(user)
-
-    # Unknown user: fail loudly, same as connector.shared_server_counts.
-    if node not in G:
-        raise KeyError(f"Unknown user: {user}")
+    # Candidates come from the main algorithm's 2-hop walk
+    # (user -> server -> user). This also raises KeyError for unknown users.
+    candidates = shared_server_counts(G, user)
 
     # A = the selected user's servers (their neighbors in the bipartite graph).
-    servers_a = set(G.neighbors(node))
-
-    # Find candidates with the same 2-hop walk as the main algorithm:
-    # user -> each of their servers -> every other member of that server.
-    # This gives exactly the users that shared_server_counts returns.
-    candidates = set()
-    for server in servers_a:
-        for member in G.neighbors(server):
-            if member != node:  # don't compare the user with themselves
-                candidates.add(member)
+    servers_a = set(G.neighbors(user_node(user)))
 
     scores = {}
     for other in candidates:
         # B = the candidate's servers.
-        servers_b = set(G.neighbors(other))
+        servers_b = set(G.neighbors(user_node(other)))
 
         shared = len(servers_a & servers_b)  # |A ∩ B|  (always >= 1 here)
         union = len(servers_a | servers_b)   # |A ∪ B|  (never 0 here)
 
-        scores[_plain_name(other)] = shared / union
+        scores[other] = shared / union
 
     return scores
 
@@ -92,11 +70,10 @@ def jaccard_scores(G: nx.Graph, user: str) -> dict[str, float]:
 def _rank_positions(scores: dict[str, float]) -> dict[str, int]:
     """Give each user a rank number (1 = best).
 
-    Uses the same ordering rule as connector.rank_users: highest score first,
-    ties broken alphabetically by name. Using the same rule keeps both ranking
-    columns consistent.
+    Uses connector.rank_users, so both ranking columns follow the same rule:
+    highest score first, ties broken alphabetically by name.
     """
-    ordered = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+    ordered = rank_users(scores)
     return {name: position for position, (name, _) in enumerate(ordered, start=1)}
 
 

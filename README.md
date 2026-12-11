@@ -155,7 +155,7 @@ python main.py --data FILE --user NAME [--top-k 5] [--metric shared|jaccard|both
 |------|---------|---------|
 | `--data` | Membership CSV to load | `--data data/sample_small.csv` |
 | `--user` | Selected user to rank against | `--user alice` |
-| `--top-k` | Number of results, at least 1, default 5 | `--top-k 3` |
+| `--top-k` | Number of results, at least 1 (default: all) | `--top-k 3` |
 | `--metric` | `shared`, `jaccard`, or `both` | `--metric both` |
 | `--plot` | Save ego network and ranking PNGs | `--plot` |
 | `--communities` | Print the suggested study group | `--communities` |

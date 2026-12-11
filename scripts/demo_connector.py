@@ -1,10 +1,12 @@
 """Run from the project root: python -m scripts.demo_connector --user User1."""
 
+from __future__ import annotations
+
 import argparse
-from pathlib import Path
 
 from serverlink.connector import rank_users, shared_server_counts
-from serverlink.data_loader import data_loader
+from serverlink.data_loader import load_memberships
+from serverlink.graph_builder import build_bipartite_graph
 
 
 def main():
@@ -14,13 +16,12 @@ def main():
     parser.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args()
 
-    if args.top_k < 0:
-        parser.error("--top-k must be nonnegative")
+    if args.top_k < 1:
+        parser.error("--top-k must be at least 1")
 
-    # The loader resolves relative paths from serverlink, so pass an absolute path.
-    servers = data_loader(str(Path(args.data).resolve()))
+    G = build_bipartite_graph(load_memberships(args.data))
     try:
-        counts = shared_server_counts(servers, args.user)
+        counts = shared_server_counts(G, args.user)
     except KeyError:
         parser.error(f"User '{args.user}' was not found in the data.")
 

@@ -1,5 +1,5 @@
 """
-similarity.py  (owner: Alex)
+similarity.py  (owner: Alexander)
 
 Jaccard similarity for ServerLink.
 

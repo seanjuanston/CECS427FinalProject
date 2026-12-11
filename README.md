@@ -317,7 +317,7 @@ Every module works from the same `servers` dictionary or from the graph `G` buil
 | Jason | Bipartite graph builder, user projection, community detection, README assembly, concept glossary | `graph_builder.py`, `communities.py`, `test_graph_builder.py`, `test_communities.py`, `README.md` |
 | Sean | Visualizations, live demo, slide deck, backup video | `visualize.py`, `test_visualize.py`, `docs/demo_script.md`, slide deck |
 | Jesse | Shared server ranking main algorithm, integration test, report assembly | `connector.py`, `test_connector.py`, `test_integration.py`, project report |
-| Alex | Jaccard similarity, citations, clean machine check, final checklist | `similarity.py`, `test_similarity.py`, `docs/sources.md` |
+| Alexander | Jaccard similarity, citations, clean machine check, final checklist | `similarity.py`, `test_similarity.py`, `docs/sources.md` |
 
 ---
 

@@ -29,6 +29,10 @@ that isn't listed here.**
 | NetworkX documentation, https://networkx.org/documentation/stable/ | Jason, Alexander | Bipartite algorithms and graph API |
 | pytest documentation, https://docs.pytest.org/ | Everyone | Fixtures, `pytest.approx`, `pytest.raises`, `tmp_path` |
 | _(add any tutorials or Stack Overflow answers here: link, who, what for)_ | | |
+| argparse documentation, https://docs.python.org/3/library/argparse.html | Steven | Command-line flags in `main.py` |
+| csv documentation, https://docs.python.org/3/library/csv.html | Steven | Reading the membership CSV in `data_loader.py` |
+| GeeksforGeeks, "Reading CSV files in Python", https://www.geeksforgeeks.org/pandas/reading-csv-files-in-python/ | Steven | CSV reading tutorial |
+| _(add any other tutorials or Stack Overflow answers here: link, who, what for)_ | | |
 
 ## AI tools
 

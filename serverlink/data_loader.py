@@ -7,6 +7,41 @@ where the Keys are the servers and the Value is the User List
 import csv
 from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+def resolve_path(path: str) -> Path:
+    path = Path(path)
+    
+    # Handles Absolute Paths
+    if path.is_absolute():
+        return path
+    
+    # Handles Paths like \data\
+    normalized = Path(*path.parts[1:]) if path.anchor else path
+
+    # Relative to Project Root
+    file_path = PROJECT_ROOT / normalized
+    
+    if file_path.exists():
+        return file_path
+    
+    # Paths relative to Server Link
+    
+    MODULE_DIR = Path(__file__).resolve().parent
+    
+    module_path = MODULE_DIR/path
+    if module_path.exists():
+        return module_path
+    
+    # Relative to current working directory
+    working_path = Path.cwd()/path
+    
+    if working_path.exists():
+        return working_path
+    
+    return file_path
+    
+
 def data_loader(path: str) -> dict[str, set[str]]:
     '''
     Input: File Path (List Location)
@@ -16,7 +51,10 @@ def data_loader(path: str) -> dict[str, set[str]]:
     '''
     
     # Init Values
-    file_path = Path(__file__).parent / path
+    file_path = resolve_path(path)
+    if not file_path.is_file():
+        raise FileNotFoundError(f"CSV file not found: {file_path}")
+    
     server_lists:dict[str, set[str]] = {}
     
     with open(file_path, mode='r',newline='', encoding='utf-8') as file:

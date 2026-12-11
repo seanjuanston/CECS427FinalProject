@@ -1,5 +1,5 @@
 """
-test_similarity.py  (owner: Alex)
+test_similarity.py  (owner: Alexander)
 
 Unit tests for serverlink/similarity.py against the hand-checked SMALL dataset
 (Section 8 of the team instructions).

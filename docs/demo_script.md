@@ -10,7 +10,7 @@ python3 main.py --data data/sample_small.csv --user alice --top-k 10 --metric bo
 
 > Open the medium dataset: about 35 seconds
 
-python3 main.py --data data/sample_medium.csv --user user001 --plot --communities
+python3 main.py --data data/sample_medium.csv --user user001 --top-k 5 --plot --communities
 
 > Show unknown user response: about 20 seconds
 

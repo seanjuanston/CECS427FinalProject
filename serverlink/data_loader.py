@@ -4,6 +4,8 @@ Description: Loads the File containing the Server Lists and returns a Dictionary
 where the Keys are the servers and the Value is the User List
 '''
 
+from __future__ import annotations
+
 import csv
 from pathlib import Path
 
@@ -42,7 +44,7 @@ def resolve_path(path: str) -> Path:
     return file_path
     
 
-def data_loader(path: str) -> dict[str, set[str]]:
+def load_memberships(path: str) -> dict[str, set[str]]:
     '''
     Input: File Path (List Location)
     Output: Dictionary:
@@ -91,3 +93,7 @@ def data_loader(path: str) -> dict[str, set[str]]:
         if valid_rows == 0:
             raise ValueError("CSV contains no valid membership rows")
     return server_lists
+
+
+# Older name kept so existing code that imports data_loader still works.
+data_loader = load_memberships

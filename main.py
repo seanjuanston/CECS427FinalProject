@@ -128,7 +128,7 @@ def main():
         try:
             # Find Community of the USer
             group = community_of(communities, args.user)
-            print(f"\nSuggested study group for {args.user}:")
+            print(f"\nSuggested study group")
             for member in sorted(group):
                 rec_study_group.append(member)
                     

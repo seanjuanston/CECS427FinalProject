@@ -108,6 +108,9 @@ cd CECS427FinalProject
 2. Create a virtual environment:
 
 ```bash
+# macOS / Linux
+python3 -m venv .venv
+# Windows
 python -m venv .venv
 ```
 

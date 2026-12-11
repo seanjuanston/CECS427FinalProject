@@ -150,6 +150,25 @@ Example (replace `FILE` and `NAME`; options in `[ ]` are optional):
 python main.py --data data/sample_small.csv --user alice --plot --communities
 ```
 
+`--plot` saves the images to `output/` (it does not open them). To view them:
+
+macOS:
+```bash
+open output/alice_ego.png output/alice_rankings.png
+```
+
+Windows (PowerShell):
+```bash
+start output/alice_ego.png; start output/alice_rankings.png
+```
+
+Linux:
+```bash
+xdg-open output/alice_ego.png; xdg-open output/alice_rankings.png
+```
+
+Or open the `output/` folder and double-click the files.
+
 | Flag | Meaning | Example |
 |------|---------|---------|
 | `--data` | Membership CSV to load | `--data data/sample_small.csv` |

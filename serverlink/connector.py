@@ -3,6 +3,7 @@
 Owner: Jesse
 """
 
+from __future__ import annotations
 
 def shared_server_counts(
     servers: dict[str, set[str]], user: str

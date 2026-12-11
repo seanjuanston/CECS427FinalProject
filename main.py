@@ -61,11 +61,11 @@ def main():
     # Summary of Network
     summary = graph_summary(graph)
     print(f"Network Summary:", end= " ")
-    print(f"{summary["num_users"]} users", end =', ')
-    print(f"{summary["num_servers"]} servers", end =', ')
-    print(f"{summary["num_edges"]} memberships", end =' | ')
-    print(f"density: {float(summary["density"]):.3f}", end =' | ')
-    print(f"biparate: {summary["is_bipartite"]}")
+    print(f"{summary['num_users']} users", end =', ')
+    print(f"{summary['num_servers']} servers", end =', ')
+    print(f"{summary['num_edges']} memberships", end =' | ')
+    print(f"density: {float(summary['density']):.3f}", end =' | ')
+    print(f"biparate: {summary['is_bipartite']}")
     
     # User Servers/ Server Filter
     try:

@@ -317,7 +317,7 @@ Every module works from the same `servers` dictionary or from the graph `G` buil
 | Jason | Bipartite graph builder, user projection, community detection, README assembly, concept glossary | `graph_builder.py`, `communities.py`, `test_graph_builder.py`, `test_communities.py`, `README.md` |
 | Sean | Visualizations, live demo, slide deck, backup video | `visualize.py`, `test_visualize.py`, `docs/demo_script.md`, slide deck |
 | Jesse | Shared server ranking main algorithm, integration test, report assembly | `connector.py`, `test_connector.py`, `test_integration.py` |
-| Alexander | Jaccard similarity, citations, clean machine check, final checklist | `similarity.py`, `test_similarity.py`, `docs/sources.md`, project report |
+| Alexander | Jaccard similarity and rank comparison; repository cleanup to match the planned layout; integration fixes so all modules work together (Section 5 CLI output and exit codes, graph-based connector, `load_memberships`, Python 3.9 compatibility); added the shared test fixture, CLI tests, integration tests, and scenario runner; clean-machine check; citations and references; README fixes; final checklist and submission | `similarity.py`, `test_similarity.py`, `docs/sources.md`, `pytest.ini`; integration changes to `main.py`, `connector.py`, `data_loader.py`, `conftest.py`, `test_cli.py`, `test_integration.py`, `run_scenarios.py`, project report |
 
 ---
 

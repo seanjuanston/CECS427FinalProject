@@ -284,8 +284,6 @@ CECS427FinalProject/             repo root
 │   └── test_*.py                one test file per module, plus test_cli and test_integration
 ├── output/                      generated PNGs and scenario_results.md
 └── docs/
-    ├── report.pdf               2 page report
-    ├── slides.pdf               presentation deck
     ├── demo_script.md           live demo steps
     └── sources.md               sources and AI use log
 ```
@@ -317,8 +315,8 @@ Every module works from the same `servers` dictionary or from the graph `G` buil
 | Steven | CSV loader, command line app, repository setup, integration lead | `data_loader.py`, `main.py`, `requirements.txt`, `.gitignore`, `test_data_loader.py`, `test_cli.py` |
 | Jesus | Server filter, data generator, sample datasets, scenario runner | `server_finder.py`, `data_generator.py`, `data/*.csv`, `scripts/run_scenarios.py`, `test_server_finder.py`, `test_data_generator.py` |
 | Jason | Bipartite graph builder, user projection, community detection, README assembly, concept glossary | `graph_builder.py`, `communities.py`, `test_graph_builder.py`, `test_communities.py`, `README.md` |
-| Sean | Visualizations, live demo, slide deck, backup video | `visualize.py`, `test_visualize.py`, `docs/slides.pdf`, `docs/demo_script.md` |
-| Jesse | Shared server ranking main algorithm, integration test, report assembly | `connector.py`, `test_connector.py`, `test_integration.py`, `docs/report.pdf` |
+| Sean | Visualizations, live demo, slide deck, backup video | `visualize.py`, `test_visualize.py`, `docs/demo_script.md`, slide deck |
+| Jesse | Shared server ranking main algorithm, integration test, report assembly | `connector.py`, `test_connector.py`, `test_integration.py`, project report |
 | Alex | Jaccard similarity, citations, clean machine check, final checklist | `similarity.py`, `test_similarity.py`, `docs/sources.md` |
 
 ---

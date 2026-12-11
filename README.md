@@ -2,8 +2,6 @@
 
 Finding your closest classmates through shared class servers. CECS 427 Dynamic Networks group project.
 
-> **Assembly status, Jason.** Sections follow the Section 9 order. Sections marked **DRAFT** were pre-filled from the team guide so nothing is missing; each owner should replace or confirm their text in their own PR to `docs/readme`. Run every command below against `main` before the final merge.
-
 ## Contents
 
 1. [Project Overview](#project-overview)
@@ -21,15 +19,11 @@ Finding your closest classmates through shared class servers. CECS 427 Dynamic N
 
 ## Project Overview
 
-*Owner: Jesse. **DRAFT**, replace with final text.*
-
 Students join many class and club servers. The classmates who share the most servers with you are your strongest academic ties and the most likely study partners. ServerLink reads server membership data, takes a selected user, and ranks the users who overlap with that user the most. It ranks by raw shared server count and by Jaccard similarity, shows how the two rankings differ, suggests a study group through community detection, and saves pictures of the user's network neighborhood.
 
 ---
 
 ## Network Model
-
-*Owner: Jason.*
 
 ServerLink models membership data as a **bipartite affiliation network** and then projects it onto users.
 
@@ -94,8 +88,6 @@ Bipartite and affiliation networks, projection, degree and density, neighborhood
 
 ## Installation
 
-*Owner: Steven.*
-
 Requires Python 3.10 or newer.
 
 1. Clone the repository and go to the project folder:
@@ -147,8 +139,6 @@ pytest>=7.0
 
 ## Running the App
 
-*Owner: Steven. **DRAFT**, replace with final text.*
-
 ```bash
 python main.py --data FILE --user NAME [--top-k 5] [--metric shared|jaccard|both]
                [--plot] [--communities] [--list-users] [--out-dir output]
@@ -171,8 +161,6 @@ Exit code 0 on success. Exit code 1 with a one line message for a missing file, 
 
 ## Sample Data
 
-*Owner: Jesus. Confirmed by Jesus.*
-
 All data is synthetic and created by the team. Format: CSV with header `user,server`, one row per membership.
 
 | File | Contents |
@@ -190,8 +178,6 @@ python -m serverlink.data_generator --users 60 --servers 15 --seed 427 --out dat
 ---
 
 ## Example Output
-
-*Owner: Sean. **DRAFT**, replace with final text and images.*
 
 ```bash
 python main.py --data data/sample_small.csv --user alice --plot --communities
@@ -219,8 +205,6 @@ Saved: output/alice_ego.png, output/alice_rankings.png
 
 ## Testing
 
-*Owner: Alex.*
-
 All tests use pytest and the hand-checked SMALL dataset (the same data as `data/sample_small.csv`).
 
 Run every test from the project root with the virtual environment active:
@@ -247,13 +231,12 @@ There is one test file per module in `tests/`. Expected values (for example alic
 
 ## Project Structure
 
-*Owner: Jason.*
-
 ```
-serverlink/                      repo root
+CECS427FinalProject/             repo root
 ├── README.md                    this file
 ├── requirements.txt             networkx, matplotlib, pytest
 ├── .gitignore                   venv, __pycache__, output/*.png
+├── pytest.ini                   pytest settings
 ├── main.py                      CLI entry point: parses flags and runs the pipeline
 ├── serverlink/
 │   ├── __init__.py
@@ -304,8 +287,6 @@ Every module works from the same `servers` dictionary or from the graph `G` buil
 
 ## Team Contributions
 
-*Each member confirms their own line.*
-
 | Member | Contribution | Files owned |
 |--------|--------------|-------------|
 | Steven | CSV loader, command line app, repository setup, integration lead | `data_loader.py`, `main.py`, `requirements.txt`, `.gitignore`, `test_data_loader.py`, `test_cli.py` |
@@ -318,8 +299,6 @@ Every module works from the same `servers` dictionary or from the graph `G` buil
 ---
 
 ## Citations & AI Disclosure
-
-*Owner: Alex.*
 
 **Libraries:** NetworkX (Hagberg, Schult & Swart, 2008) for the bipartite graph, projection, and community detection; Matplotlib (Hunter, 2007) for plots; pytest for testing.
 

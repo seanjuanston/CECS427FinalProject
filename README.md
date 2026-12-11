@@ -139,9 +139,15 @@ pytest>=7.0
 
 ## Running the App
 
-```bash
-python main.py --data FILE --user NAME [--top-k 5] [--metric shared|jaccard|both]
+```text
+python main.py --data FILE --user NAME [--top-k K] [--metric shared|jaccard|both]
                [--plot] [--communities] [--list-users] [--out-dir output]
+```
+
+Example (replace `FILE` and `NAME`; options in `[ ]` are optional):
+
+```bash
+python main.py --data data/sample_small.csv --user alice --plot --communities
 ```
 
 | Flag | Meaning | Example |

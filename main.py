@@ -1,6 +1,7 @@
 import argparse # Import Command Line Reader
 
 from serverlink.data_loader import data_loader
+from serverlink.server_finder import all_users, filter_servers
 from serverlink.graph_builder import (build_bipartite_graph, graph_summary, project_users)
 from serverlink.communities import(detect_communities, community_of)
 from serverlink.visualize import(plot_ego_network, plot_rankings)
@@ -19,7 +20,7 @@ def arg_parse():
     
     parser.add_argument("--plot", action="store_true") # Implemented
     parser.add_argument("--communities", action="store_true") #implemented 
-    parser.add_argument("--list_users", action="store_true")
+    parser.add_argument("--list-users", action="store_true")
     parser.add_argument("--out-dir", default="output/output.png") # Implemented
 
     args = parser.parse_args()
@@ -34,7 +35,7 @@ def main():
     
     # ARGS VALIDITY CHECK HERE
     if args.top_k <= 0:
-        return 0
+        return 1
     top_k = args.top_k # Gonna have to move this around/ change the lower code to make it fit 
     
     # Load Data
@@ -42,8 +43,11 @@ def main():
     
     # Handle List Users
     if args.list_users:
-        pass
-    
+        users = all_users(memberships)
+        print("\nAll Available Users:")
+        for user in users:
+            print(user)
+            
     # Build Graph
     graph = build_bipartite_graph(memberships)
     
@@ -56,9 +60,14 @@ def main():
     print(f"density: {float(summary["density"]):.3f}", end =' | ')
     print(f"biparate: {summary["is_bipartite"]}")
     
-    
     # User Servers/ Server Filter (STILL NEEDED)
-    
+    #user_servers = []
+    try:
+        user_servers = filter_servers(memberships, args.user)
+    except KeyError:
+        print(f"User '{args.user}' was not found in the data.")
+        return 1
+
     # Shared Server
     if args.metric == "shared" or args.metric =="both":
         print("SHARED HERE")

@@ -177,7 +177,7 @@ Or open the `output/` folder and double-click the files.
 | `--metric` | `shared`, `jaccard`, or `both` | `--metric both` |
 | `--plot` | Save ego network and ranking PNGs | `--plot` |
 | `--communities` | Print the suggested study group | `--communities` |
-| `--list-users` | Print every user in the data | `--list-users` |
+| `--list-users` | Print every user in the data (no `--user` needed) | `--list-users` |
 | `--out-dir` | Folder for PNGs, default `output` | `--out-dir output` |
 
 Exit code 0 on success. Exit code 1 with a one line message for a missing file, a bad CSV, an unknown user, or `--top-k` below 1. A user with no overlaps gets a clear message and exit code 0.
@@ -230,7 +230,7 @@ Saved: output/alice_ego.png, output/alice_rankings.png
 
 ## Testing
 
-All tests use pytest and the hand-checked SMALL dataset (the same data as `data/sample_small.csv`).
+All tests use pytest. Most use the hand-checked SMALL dataset (the same data as `data/sample_small.csv`); the rest use the other sample files or small temporary files.
 
 Run every test from the project root with the virtual environment active:
 
@@ -251,6 +251,7 @@ python scripts/run_scenarios.py
 ```
 
 There is one test file per module in `tests/`. Expected values (for example alice's shared counts and Jaccard scores) were worked out by hand first, then checked by the tests.
+There are 93 tests across 10 test files in `tests/`, one per module plus `test_cli.py` and `test_integration.py`. Expected values (for example alice's shared counts and Jaccard scores) were worked out by hand first, then checked by the tests.
 
 ---
 

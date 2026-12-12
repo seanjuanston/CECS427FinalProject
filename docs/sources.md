@@ -35,7 +35,7 @@ any team member, with what it was used for.
 
 | Tool | Used by | Used for |
 |---|---|---|
-| Claude (Anthropic) | Alexander | Helped draft the team member instructions; helped write and helped draft documentation such as this file|
+| Claude (Anthropic) | Team | Helped draft the team member instructions; helped write and helped draft documentation such as this file|
 
 ## Data
 

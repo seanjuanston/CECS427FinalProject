@@ -276,9 +276,11 @@ CECS427FinalProject/             repo root
 ├── data/
 │   ├── sample_small.csv         hand checked SMALL dataset
 │   ├── sample_medium.csv        60 users, 15 servers, seed 427
-│   └── sample_malformed.csv     messy copy of SMALL for loader tests
+│   ├── sample_malformed.csv     messy copy of SMALL for loader tests
+│   └── user_server_info.csv     extra sample data used by connector tests
 ├── scripts/
-│   └── run_scenarios.py         runs the 7 test scenarios
+│   ├── run_scenarios.py         runs the 7 test scenarios
+│   └── demo_connector.py        small demo of the connector functions
 ├── tests/
 │   ├── conftest.py              SMALL fixture
 │   └── test_*.py                one test file per module, plus test_cli and test_integration
